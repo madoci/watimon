@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { TransitionConfig } from 'svelte/transition';
-    import type { CardInfo } from './cards';
+    import type { CardInfo } from './database/types';
     import SwipeableCard from './SwipeableCard.svelte';
 
     export interface CardTransitionParameters {
