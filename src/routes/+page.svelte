@@ -8,7 +8,7 @@
     let packShown = $state(false);
 </script>
 
-<div class="h-full w-full bg-radial-[circle_at_50%_33%] from-gray-200 to-blue-300">
+<div class="h-full w-full">
     <div class="m-auto flex h-full w-full max-w-md flex-col">
         <div class="flex justify-center gap-10">
             <button onclick={() => (packShown = false)}>Home</button>
