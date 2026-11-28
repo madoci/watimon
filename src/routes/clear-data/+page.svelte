@@ -1,5 +1,6 @@
 <script lang="ts">
     import { clearStorageData } from '#lib/storage-data.ts';
+    import { resolve } from '$app/paths';
     import { onMount } from 'svelte';
 
     let isCleared = $state(false);
@@ -29,6 +30,8 @@
         >
             {isCleared ? 'Données effacées !' : 'Effacer les données'}
         </button>
-        <a href="/" class="cursor:pointer font-medium text-blue-800 hover:underline">Retour</a>
+        <a href={resolve('/')} class="cursor:pointer font-medium text-blue-800 hover:underline">
+            Retour
+        </a>
     </div>
 </div>

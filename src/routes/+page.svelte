@@ -2,6 +2,7 @@
     import OpenPackButton from '#lib/OpenPackButton.svelte';
     import Pack from '#lib/Pack.svelte';
     import PageLayout from '#lib/PageLayout.svelte';
+    import { resolve } from '$app/paths';
     import { cubicIn, cubicInOut } from 'svelte/easing';
     import { scale } from 'svelte/transition';
 
@@ -18,7 +19,7 @@
                     class="absolute bottom-0 flex w-full justify-center p-4"
                 >
                     <a
-                        href="/collection"
+                        href={resolve('/collection')}
                         class="flex h-18 w-24 cursor-pointer flex-col items-center justify-between rounded-2xl bg-blue-50 py-2 text-sm font-semibold text-[rgba(84,85,90,0.75)] opacity-85 shadow-lg select-none hover:opacity-95"
                     >
                         <div class="-mt-4 rounded-xl bg-blue-50">

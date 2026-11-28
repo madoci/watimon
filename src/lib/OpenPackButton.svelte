@@ -1,5 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
+    import { resolve } from '$app/paths';
     import { getRemainingTime } from './database/packs';
     import { getTimeTick } from './time-tick.svelte';
     import { scale } from 'svelte/transition';
@@ -42,7 +43,7 @@
     ></div>
 {:else if small}
     <a
-        href="/"
+        href={resolve('/')}
         class="{SHARED_STYLE} {BUTTON_STYLE} flex items-center justify-center border-2 text-base font-semibold"
     >
         {value >= 0 ? formatter.format({ seconds: value }) : 'Ouvrir'}
