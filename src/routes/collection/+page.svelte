@@ -53,7 +53,7 @@
 </script>
 
 <PageLayout containerClass="flex flex-col items-center gap-4">
-    <div class="relative flex h-8 w-1/8">
+    <div class="relative flex h-8 w-1/8 min-w-32">
         <OpenPackButton small />
     </div>
     <div
