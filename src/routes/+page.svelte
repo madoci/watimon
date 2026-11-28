@@ -12,24 +12,29 @@
     <PageLayout containerClass="h-full flex flex-col items-center">
         <div class="relative flex h-full w-full max-w-md justify-center">
             {#if !packShown}
-                <div class="absolute bottom-0 flex w-full justify-center p-4">
+                <div
+                    in:scale={{ easing: cubicIn, start: 0, opacity: 0 }}
+                    out:scale={{ easing: cubicInOut, start: 0, opacity: 0 }}
+                    class="absolute bottom-0 flex w-full justify-center p-4"
+                >
                     <a
                         href="/gallery"
-                        title="Collection"
-                        class="flex w-20 cursor-pointer flex-col items-center rounded-2xl bg-blue-50/85 p-2 text-sm font-semibold text-[rgba(84,85,90,0.75)] shadow-lg"
+                        class="flex h-18 w-24 cursor-pointer flex-col items-center justify-between rounded-2xl bg-blue-50 py-2 text-sm font-semibold text-[rgba(84,85,90,0.75)] opacity-85 shadow-lg select-none hover:opacity-95"
                     >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 40 40"
-                            height="40px"
-                            width="40px"
-                            fill="rgb(84,85,90)"
-                        >
-                            <path
-                                d="M21.57,32.5V30.41h6.64q0.22,0 0.38-0.14t0.15-0.37V8.44q0-0.22-0.14-0.37T28.23,7.93H11.73q0-0.27 0-0.5t0-0.42V5.83h16.5q1.07,0 1.84,0.77t0.77,1.84V29.91q0,1.09-0.77,1.84T28.23,32.5H21.57ZM7.5,16.16V12.45H9.12V8.38q0-1.05 0.77-1.8t1.84-0.75q0.33,0 0.77,0.11t1.04,0.34t1.41,0.55T16.83,7.6Q17.75,8 18.85,8.47t2.17,0.93q0.73,0.33 1.17,0.97t0.44,1.44V33.19q0,1.36-1.13,2.08t-2.33,0.17q-2.14-0.86-4.37-1.61t-3.56-1.11q-0.96-0.23-1.54-1T9.12,29.97V27.63H7.5V23.89H9.12V16.16H7.5Zm12.72-4.66q-1.81-0.93-4.08-1.92T11.93,7.96q-0.26-0.08-0.49,0.09T11.21,8.49V30.12q0,0.16 0.1,0.29t0.26,0.16q1.98,0.51 4.22,1.32t4.07,1.61q0.27,0.12 0.47-0.01t0.2-0.4V12q0-0.16-0.08-0.29t-0.22-0.2ZM11.21,7.85V30.12V7.85ZM28.74,7.93q0,0 0,0.14t0,0.37V29.89q0,0.22 0,0.37t0,0.14V11.82q0-1.1 0-2.1t0-1.79Z"
-                            />
-                        </svg>
-                        <span>Galerie</span>
+                        <div class="-mt-4 rounded-xl bg-blue-50">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 48 48"
+                                height="50px"
+                                width="50px"
+                                fill="rgba(84,85,90,1)"
+                            >
+                                <path
+                                    d="M25.9,39V36.73h8.2q0.27,0 0.45-0.17t0.18-0.44V9.88q0-0.27-0.17-0.44T34.12,9.27H13.84q0-0.18 0-0.35t0-0.33V7H34.12q1.18,0 2.03,0.85T37,9.88V36.15q0,1.22-0.85,2.03T34.12,39H25.9ZM9,19.21V14.99h1.95V9.77q0-1.13 0.88-1.95T13.84,7q0.4,0 0.92,0.12t1.26,0.41t1.78,0.7t2.47,1.01q1.17,0.49 2.57,1.08t2.42,0.98q0.81,0.35 1.29,1.06t0.48,1.62V40.17q0,1.46-1.22,2.23T23.27,42.6q-2.61-1-5.39-1.93t-4.46-1.4q-1.12-0.28-1.8-1.16t-0.67-2.03V33.12H9V28.85h1.95V19.21H9Zm15.4-5.53q-2.25-1.17-5.07-2.37t-5.23-2q-0.31-0.1-0.59,0.11T13.22,9.94v26.4q0,0.19 0.12,0.35t0.31,0.19q2.47,0.64 5.25,1.62t5.06,1.97q0.33,0.13 0.57-0.02t0.24-0.48V14.27q0-0.19-0.1-0.36T24.4,13.68ZM13.22,9.17V36.35V9.17Zm21.51,0.1q0,0 0,0.17t0,0.44V36.12q0,0.27 0,0.44t0,0.17V13.98q0-1.35 0-2.57t0-2.13Z"
+                                />
+                            </svg>
+                        </div>
+                        <div>Collection</div>
                     </a>
                 </div>
                 <div
