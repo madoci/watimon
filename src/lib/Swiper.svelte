@@ -70,20 +70,23 @@
         }
     }
 
-    function stopMove(event: SwipeEvent, type: SwipeEventType, deadzone?: number) {
+    function stopMove(event: SwipeEvent, type: SwipeEventType) {
+        const deadzone = type === 'touch' ? (touchDeadzone ?? 10) : undefined;
         if (status === STATUS.DRAGGING) {
             onmoveend?.(getOffset(event, deadzone), type);
         }
         status = STATUS.IDLE;
     }
 
-    function move(event: SwipeEvent, type: SwipeEventType, deadzone?: number) {
+    function move(event: SwipeEvent, type: SwipeEventType) {
+        const deadzone = type === 'touch' ? (touchDeadzone ?? 10) : undefined;
+        const minSpeed = type === 'touch' ? touchMinSpeed : null;
         const offset = getOffset(event, deadzone);
         if (status === STATUS.STARTED && (offset.x || offset.y)) {
             const delay = (Date.now() - startTimestamp) / 1000;
             if (
-                Math.abs(offset.x) / delay > (touchMinSpeed?.x ?? 0) ||
-                Math.abs(offset.y) / delay > (touchMinSpeed?.y ?? 0)
+                Math.abs(offset.x) / delay > (minSpeed?.x ?? 0) ||
+                Math.abs(offset.y) / delay > (minSpeed?.y ?? 0)
             ) {
                 status = STATUS.DRAGGING;
             }
@@ -111,11 +114,11 @@
     }
 
     function handleTouchEnd(e: TouchEvent) {
-        stopMove(e.changedTouches[0], 'touch', touchDeadzone ?? 10);
+        stopMove(e.changedTouches[0], 'touch');
     }
 
     function handleTouchMove(e: TouchEvent) {
-        move(e.changedTouches[0], 'touch', touchDeadzone ?? 10);
+        move(e.changedTouches[0], 'touch');
     }
 
     function handleClick(e: MouseEvent) {
