@@ -12,6 +12,7 @@
     interface CardPileProps {
         cards: CardInfo[];
         currentCard: CardInfo | undefined;
+        lazyLoadCardFront?: boolean;
         cardInTransition?: (
             node: HTMLElement,
             params: CardTransitionParameters,
@@ -19,7 +20,8 @@
         onswipe?: (nextCard: CardInfo | undefined) => void;
     }
 
-    let { cards, currentCard, cardInTransition, onswipe }: CardPileProps = $props();
+    let { cards, currentCard, lazyLoadCardFront, cardInTransition, onswipe }: CardPileProps =
+        $props();
 
     let reversedCards = $derived([...cards].reverse());
     let currentIndex = $derived.by(() => {
@@ -49,6 +51,7 @@
                 swiped={index > currentIndex}
                 shadowOpacity={easeShadowOpacity(currentIndex - index)}
                 disabled={index !== currentIndex}
+                {lazyLoadCardFront}
                 onswipe={() => onswipe?.(reversedCards[currentIndex - 1])}
             />
         </div>

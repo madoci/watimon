@@ -13,9 +13,17 @@
         back?: boolean;
         shadowOpacity?: number;
         disabled?: boolean;
+        lazyLoadCardFront?: boolean;
     }
 
-    let { card, class: classProp, back, shadowOpacity, disabled }: CardProps = $props();
+    let {
+        card,
+        class: classProp,
+        back,
+        shadowOpacity,
+        disabled,
+        lazyLoadCardFront,
+    }: CardProps = $props();
 
     let cardFrontImage = $derived(getImage(card));
 
@@ -32,11 +40,18 @@
     style:--card-shadow-opacity={`${resolvedShadowOpacity}%`}
 >
     <div
-        class="relative h-full w-full transition-transform duration-800 transform-3d {back
+        class="relative flex h-full w-full items-center justify-center transition-transform duration-800 transform-3d {back
             ? 'rotate-y-180'
             : ''}"
     >
-        {#each [false, true] as isBack}
+        {#each back && lazyLoadCardFront ? [true] : [false, true] as isBack (isBack)}
+            <div
+                class="absolute h-full w-full overflow-hidden border border-transparent transition backface-hidden {CARD_ROUNDED_CLASS} {isBack
+                    ? 'rotate-y-180'
+                    : ''}"
+            >
+                <div class="h-full w-full bg-gray-200"></div>
+            </div>
             <HoverTilt
                 class="absolute transition backface-hidden {CARD_ROUNDED_CLASS} {isBack
                     ? 'rotate-y-180'
