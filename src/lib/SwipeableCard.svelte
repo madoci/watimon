@@ -8,7 +8,9 @@
     interface SwipeableCardProps extends ComponentProps<typeof Card> {
         class?: string;
         swiped?: boolean;
+        swipeOnClick?: boolean;
         onswipe?: () => void;
+        onclick?: (e: MouseEvent) => void;
     }
 
     const SWIPE_MOUSE_THRESHOLD = 100;
@@ -18,7 +20,14 @@
     const HIDDEN_STYLE =
         'translate-y-[5%] opacity-0 [--pack-card-duration:300ms] [--pack-card-opacity-delay:150ms] transition-[transform,translate,rotate,opacity] duration-[var(--pack-card-duration),var(--pack-card-duration),var(--pack-card-duration),calc(var(--pack-card-duration)-var(--pack-card-opacity-delay))] delay-[0ms,0ms,0ms,var(--pack-card-opacity-delay)] ease-linear';
 
-    let { class: classProp, swiped, onswipe, ...props }: SwipeableCardProps = $props();
+    let {
+        class: classProp,
+        swiped,
+        swipeOnClick,
+        onswipe,
+        onclick,
+        ...props
+    }: SwipeableCardProps = $props();
 
     let offset = $state(0);
     let swipedDirection = $state(0);
@@ -48,10 +57,13 @@
         }
     }
 
-    function handleClick() {
+    function handleClick(e: MouseEvent) {
         offset = 0;
         if (!resolvedSwipedDirection) {
-            swipe(1);
+            if (swipeOnClick !== false) {
+                swipe(1);
+            }
+            onclick?.(e);
         }
     }
 

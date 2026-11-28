@@ -18,7 +18,7 @@
         children?: Snippet;
         onmove?: (offset: Offset, type: SwipeEventType) => void;
         onmoveend?: (offset: Offset, type: SwipeEventType) => void;
-        onclick?: () => void;
+        onclick?: (e: MouseEvent) => void;
     }
 
     const CLICK_OFFSET_TOLERANCE = 2;
@@ -125,7 +125,7 @@
             Math.abs(offset.y) < CLICK_OFFSET_TOLERANCE &&
             Date.now() - startTimestamp < CLICK_DURATION_TOLERANCE
         ) {
-            onclick?.();
+            onclick?.(e);
         }
         startTimestamp = Infinity;
     }
