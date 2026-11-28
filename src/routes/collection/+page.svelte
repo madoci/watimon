@@ -16,10 +16,39 @@
     const collection = getCollection();
 
     let selectedCard = $state<CardInfo | null>(null);
+    let swipeDirection = $state<number>(0);
 
-    function closeCard(e: Event) {
+    function handleSwipe(direction: -1 | 1) {
+        if (!selectedCard) {
+            return;
+        }
+
+        const selectedId = selectedCard.id;
+        const selectedIndex = cards.findIndex((c) => c?.id === selectedId);
+        for (let i = 1; i <= cards.length; i++) {
+            const card = cards[(-direction * i + selectedIndex + cards.length) % cards.length];
+            if (card && collection[card.id]) {
+                swipeDirection = direction;
+                selectedCard = card;
+                break;
+            }
+        }
+    }
+
+    function handleClose(e: Event) {
         e.stopPropagation();
+        swipeDirection = 0;
         selectedCard = null;
+    }
+
+    function slideCard(node: HTMLElement, params: { direction: number }) {
+        return {
+            duration: params.direction ? 400 : 0,
+            css: (t: number) =>
+                params.direction
+                    ? `position: absolute; transform: translateX(${params.direction * (1 - t) * 200}%);`
+                    : '',
+        };
     }
 </script>
 
@@ -58,11 +87,11 @@
         <Portal target="body">
             <!-- svelte-ignore a11y_no_static_element_interactions -->
             <!-- svelte-ignore a11y_click_events_have_key_events -->
-            <div class="absolute top-0 left-0 h-full w-full bg-black/35" onclick={closeCard}>
+            <div class="absolute top-0 left-0 h-full w-full bg-black/35" onclick={handleClose}>
                 <button
                     title="Close"
                     class="absolute top-6 right-6 cursor-pointer opacity-50 hover:opacity-70 focus:opacity-70"
-                    onclick={closeCard}
+                    onclick={handleClose}
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -77,15 +106,25 @@
                     </svg>
                 </button>
                 <div
-                    class="m-auto flex h-full w-[279px] justify-center sm:w-[372px]"
+                    class="relative m-auto flex h-full w-[279px] items-center justify-center sm:w-[372px]"
                     onclick={(e) => e.stopPropagation()}
                 >
-                    <SwipeableCard
-                        class="w-full drop-shadow-xl/25"
-                        card={selectedCard}
-                        swipeOnClick={false}
-                        onclick={closeCard}
-                    />
+                    {#key selectedCard.id}
+                        <div
+                            in:slideCard={{ direction: -swipeDirection }}
+                            out:slideCard={{ direction: swipeDirection }}
+                            class="absolute w-full"
+                        >
+                            <SwipeableCard
+                                class="w-full drop-shadow-xl/25"
+                                card={selectedCard}
+                                swipeOnClick={false}
+                                noSwipedAnimation={true}
+                                onswipe={handleSwipe}
+                                onclick={handleClose}
+                            />
+                        </div>
+                    {/key}
                 </div>
             </div>
         </Portal>

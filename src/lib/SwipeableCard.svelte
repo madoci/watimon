@@ -9,7 +9,8 @@
         class?: string;
         swiped?: boolean;
         swipeOnClick?: boolean;
-        onswipe?: () => void;
+        noSwipedAnimation?: boolean;
+        onswipe?: (direction: -1 | 1) => void;
         onclick?: (e: MouseEvent) => void;
     }
 
@@ -24,6 +25,7 @@
         class: classProp,
         swiped,
         swipeOnClick,
+        noSwipedAnimation,
         onswipe,
         onclick,
         ...props
@@ -33,17 +35,19 @@
     let swipedDirection = $state(0);
     let hidden = $state(false);
 
-    let resolvedSwipedDirection = $derived(swiped !== false ? swipedDirection : 0);
+    let resolvedSwipedDirection = $derived(
+        swiped !== false && !noSwipedAnimation ? swipedDirection : 0,
+    );
 
     let translation = $derived(
         resolvedSwipedDirection ? `${resolvedSwipedDirection * 200}%` : `${offset}px`,
     );
     let rotation = $derived(resolvedSwipedDirection ? `${resolvedSwipedDirection * 5}deg` : '0deg');
 
-    function swipe(direction: number) {
+    function swipe(direction: -1 | 1) {
         hidden = false;
         swipedDirection = direction;
-        onswipe?.();
+        onswipe?.(direction);
     }
 
     function handleMove({ x }: Offset) {
