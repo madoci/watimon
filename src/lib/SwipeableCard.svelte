@@ -1,11 +1,11 @@
 <script lang="ts">
     import type { ComponentProps } from 'svelte';
-    import CardImage from './CardImage.svelte';
+    import Card from './Card.svelte';
     import Swiper from './Swiper.svelte';
     import type { Offset, SwipeEventType } from './Swiper.svelte';
     import classnames from './utils/classnames';
 
-    interface SwipeableCardProps extends ComponentProps<typeof CardImage> {
+    interface SwipeableCardProps extends ComponentProps<typeof Card> {
         class?: string;
         swiped?: boolean;
         disabled?: boolean;
@@ -81,5 +81,5 @@
     onclick={handleClick}
     ontransitionend={handleTransitionEnd}
 >
-    <CardImage {...props} class="w-full" />
+    <Card {...props} class="w-full" />
 </Swiper>
