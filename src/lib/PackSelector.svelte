@@ -16,10 +16,11 @@
     const PACK_OPENER_TRANSITION_DURATION = 500;
 
     interface PackSelectorProps {
+        opened?: boolean;
         onopen?: () => void;
     }
 
-    let { onopen }: PackSelectorProps = $props();
+    let { opened, onopen }: PackSelectorProps = $props();
 
     let isOpening = $state(false);
 
@@ -49,15 +50,16 @@
 </script>
 
 <div
-    in:whirl|global
+    in:whirl
     class={classnames(
         'm-auto aspect-(--pack-size-ratio) w-full select-none transform-3d',
-        !isOpening && 'scale-75',
-        isOpening && 'translate-y-[80%] scale-100 transition-transform duration-1000',
+        !isOpening && !opened
+            ? 'scale-75'
+            : 'translate-y-[80%] scale-100 transition-transform duration-1000',
     )}
     style="--pack-size-ratio: {PACK_SIZE_RATIO};"
 >
-    {#if !isOpening}
+    {#if !isOpening && !opened}
         <button
             out:transitionPackOut
             class="h-full w-full [--drop-shadow-opacity:25%]"
@@ -82,8 +84,8 @@
                 />
             </HoverTilt>
         </button>
-    {:else}
-        <div in:transitionPackOpenerIn out:transitionPackOpenerOut|global class="h-full w-full">
+    {:else if !opened}
+        <div in:transitionPackOpenerIn out:transitionPackOpenerOut class="h-full w-full">
             <HoverTilt
                 tiltFactor={0.1}
                 springOptions={{ stiffness: 0.05, damping: 0.2 }}

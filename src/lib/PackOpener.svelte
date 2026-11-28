@@ -21,7 +21,7 @@
 
 <div class="select-none perspective-dramatic">
     <img
-        out:thrown|global={{ direction: openingDirection < 0 ? 'left' : 'right' }}
+        out:thrown={{ direction: openingDirection < 0 ? 'left' : 'right' }}
         alt="Card pack top"
         src={packImageTop}
         class="pointer-events-none w-full drop-shadow-2xl/25 transform-3d"
@@ -35,7 +35,7 @@
             class="pointer-events-none w-full drop-shadow-2xl/25"
             draggable="false"
         />
-        <div out:fade|global={{ duration: 200 }} class="absolute top-0 left-0 h-0 w-full">
+        <div out:fade={{ duration: 200 }} class="absolute top-0 left-0 h-0 w-full">
             <PackSlicer onopen={handleOpen} />
         </div>
     </div>

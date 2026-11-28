@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { ghost } from './animations/pack-animations';
     import { openPack } from './database/packs';
     import { PACK, type CardInfo } from './database/types';
     import PackCardPile from './PackCardPile.svelte';
@@ -30,15 +29,14 @@
 
 <div class="relative flex h-full w-full justify-center perspective-distant">
     <div class="relative h-full w-[279px] sm:w-[372px]">
-        {#if !isPackOpened}
-            <div
-                // Keep pack visible during out transition
-                out:ghost={{ duration: 1000 }}
-                class="absolute left-1/2 z-5 flex h-full w-[110%] -translate-x-1/2"
-            >
-                <PackSelector onopen={handleOpen} />
-            </div>
-        {:else}
+        <div
+            class="absolute left-1/2 z-5 flex h-full w-[110%] -translate-x-1/2 {isPackOpened
+                ? 'pointer-events-none'
+                : ''}"
+        >
+            <PackSelector opened={isPackOpened} onopen={handleOpen} />
+        </div>
+        {#if isPackOpened}
             <div class="flex h-full w-full justify-center">
                 <PackCardPile {cards} {onemptied} />
             </div>

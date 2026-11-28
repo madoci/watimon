@@ -8,24 +8,26 @@
     let packShown = $state(false);
 </script>
 
-<PageLayout containerClass="h-full flex flex-col items-center">
-    <div class="relative flex h-full w-full max-w-md justify-center">
-        {#if !packShown}
-            <div
-                in:scale={{ easing: cubicIn, start: 0, opacity: 0 }}
-                out:scale={{ easing: cubicInOut, start: 0, opacity: 0 }}
-                class="absolute top-1/2 left-1/2 w-75/100 -translate-1/2"
-            >
-                <OpenPackButton
-                    renderOpenable={() => 'Ouvrir un booster'}
-                    renderUnopenable={(duration) => `Nouveau booster dans ${duration}`}
-                    onclick={() => (packShown = !packShown)}
-                />
-            </div>
-        {:else}
-            <div out:scale={{ start: 0, opacity: 0 }}>
-                <Pack onemptied={() => (packShown = false)} />
-            </div>
-        {/if}
-    </div>
-</PageLayout>
+<div class="h-full w-full overflow-hidden">
+    <PageLayout containerClass="h-full flex flex-col items-center">
+        <div class="relative flex h-full w-full max-w-md justify-center">
+            {#if !packShown}
+                <div
+                    in:scale={{ easing: cubicIn, start: 0, opacity: 0 }}
+                    out:scale={{ easing: cubicInOut, start: 0, opacity: 0 }}
+                    class="absolute top-1/2 left-1/2 w-75/100 -translate-1/2"
+                >
+                    <OpenPackButton
+                        renderOpenable={() => 'Ouvrir un booster'}
+                        renderUnopenable={(duration) => `Nouveau booster dans ${duration}`}
+                        onclick={() => (packShown = !packShown)}
+                    />
+                </div>
+            {:else}
+                <div out:scale={{ start: 0, opacity: 0 }}>
+                    <Pack onemptied={() => (packShown = false)} />
+                </div>
+            {/if}
+        </div>
+    </PageLayout>
+</div>
