@@ -40,12 +40,5 @@
                 </div>
             {/if}
         {/each}
-        {#each cards as card}
-            {#if card}
-                <div class="flex w-full items-center justify-center">
-                    <div class="h-32 w-24 rounded-lg bg-black/15">{card.id}</div>
-                </div>
-            {/if}
-        {/each}
     </div>
 </PageLayout>
