@@ -1,8 +1,9 @@
 <script lang="ts">
-    import { openPack } from './database/packs';
+    import { getLastPackCards, isLastPackUnopened, openPack } from './database/packs';
     import { PACK, type CardInfo } from './database/types';
     import PackCardPile from './PackCardPile.svelte';
     import PackSelector from './PackSelector.svelte';
+    import { finishPack } from './storage-data';
 
     interface PackProps {
         onemptied?: () => void;
@@ -10,8 +11,10 @@
 
     let { onemptied }: PackProps = $props();
 
-    let isPackOpened = $state(false);
-    let cards = $state<CardInfo[]>([]);
+    const isLastPackUnfinished = isLastPackUnopened();
+
+    let isPackOpened = $state(!!isLastPackUnfinished);
+    let cards = $state<CardInfo[]>(isLastPackUnfinished ? getLastPackCards() : []);
 
     function handleOpen() {
         if (!isPackOpened) {
@@ -24,6 +27,11 @@
                 onemptied?.();
             }
         }
+    }
+
+    function handleEmpty() {
+        finishPack();
+        onemptied?.();
     }
 </script>
 
@@ -38,7 +46,7 @@
         </div>
         {#if isPackOpened}
             <div class="flex h-full w-full justify-center">
-                <PackCardPile {cards} {onemptied} />
+                <PackCardPile {cards} onemptied={handleEmpty} />
             </div>
         {/if}
     </div>

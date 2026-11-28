@@ -5,6 +5,7 @@ interface StorageDataV1 {
     lastPack: {
         datetime: string;
         cards: number[];
+        opened: boolean;
     } | null;
 }
 
@@ -136,8 +137,21 @@ export function addPackToCollection(cardIds: number[]) {
         lastPack: {
             datetime: new Date().toString(),
             cards: cardIds,
+            opened: false,
         },
     });
+}
+
+export function finishPack() {
+    const lastPack = getData().lastPack;
+    if (lastPack) {
+        setData({
+            lastPack: {
+                ...lastPack,
+                opened: true,
+            },
+        });
+    }
 }
 
 export function clearStorageData() {

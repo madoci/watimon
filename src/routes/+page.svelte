@@ -19,6 +19,7 @@
                 >
                     <OpenPackButton
                         renderOpenable={() => 'Ouvrir un booster'}
+                        renderReopenable={() => "Reprendre l'ouverture"}
                         renderUnopenable={(duration) => `Nouveau booster dans ${duration}`}
                         onclick={() => (packShown = !packShown)}
                     />

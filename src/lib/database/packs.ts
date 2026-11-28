@@ -18,11 +18,19 @@ const PACKS = packs as Record<PackKey, PackInfo>;
 validatePacks(PACKS);
 
 export function getRemainingTime(timestamp: number) {
-    const canOpen = canOpenPack();
+    const isUnopened = isLastPackUnopened();
+    const canOpen = canOpenPack() || isLastPackUnopened();
     const lastPackTimestamp = getLastPackTimestamp();
-    return canOpen
-        ? -1
-        : Math.ceil(Math.max(0, PACK_OPENING_DELAY - (timestamp - lastPackTimestamp) / 1000));
+    return !canOpen
+        ? Math.ceil(Math.max(0, PACK_OPENING_DELAY - (timestamp - lastPackTimestamp) / 1000))
+        : isUnopened
+          ? -1
+          : -2;
+}
+
+export function isLastPackUnopened() {
+    const lastPack = getLastPack();
+    return lastPack?.opened === false;
 }
 
 export function canOpenPack() {
@@ -32,6 +40,14 @@ export function canOpenPack() {
     }
     const timeSinceLastPack = (Date.now() - lastTimestamp) / 1000;
     return Math.floor(timeSinceLastPack / PACK_OPENING_DELAY);
+}
+
+export function getLastPackCards() {
+    const lastPackCards = getLastPack()?.cards;
+    const cards = getCards();
+    return lastPackCards
+        ? lastPackCards.map((id) => cards[id]).filter((card): card is CardInfo => !!card)
+        : [];
 }
 
 export function openPack(packKey: PackKey): CardInfo[] {

@@ -9,13 +9,15 @@
 
     interface OpenPackButtonProps {
         renderOpenable: () => string;
+        renderReopenable: () => string;
         renderUnopenable: (formattedDuration: string) => string;
         onclick?: () => void;
     }
 
     const formatter = new Intl.DurationFormat('fr-FR', { style: 'digital', hours: '2-digit' });
 
-    let { renderOpenable, renderUnopenable, onclick }: OpenPackButtonProps = $props();
+    let { renderOpenable, renderReopenable, renderUnopenable, onclick }: OpenPackButtonProps =
+        $props();
 
     let isLoaded = $state(false);
     let value = $derived(getRemainingTime(getTimeTick()));
@@ -40,7 +42,11 @@
         disabled={value >= 0}
         {onclick}
     >
-        {value >= 0 ? renderUnopenable(formatter.format({ seconds: value })) : renderOpenable()}
+        {value >= 0
+            ? renderUnopenable(formatter.format({ seconds: value }))
+            : value === -1
+              ? renderReopenable()
+              : renderOpenable()}
     </button>
 {/if}
 

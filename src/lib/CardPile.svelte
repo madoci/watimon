@@ -48,6 +48,7 @@
                 back={index < currentIndex}
                 swiped={index > currentIndex}
                 shadowOpacity={easeShadowOpacity(currentIndex - index)}
+                disabled={index !== currentIndex}
                 onswipe={() => onswipe?.(reversedCards[currentIndex - 1])}
             />
         </div>

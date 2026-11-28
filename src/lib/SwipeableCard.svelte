@@ -8,7 +8,6 @@
     interface SwipeableCardProps extends ComponentProps<typeof Card> {
         class?: string;
         swiped?: boolean;
-        disabled?: boolean;
         onswipe?: () => void;
     }
 
@@ -19,7 +18,7 @@
     const HIDDEN_STYLE =
         'translate-y-[5%] opacity-0 [--pack-card-duration:300ms] [--pack-card-opacity-delay:150ms] transition-[transform,translate,rotate,opacity] duration-[var(--pack-card-duration),var(--pack-card-duration),var(--pack-card-duration),calc(var(--pack-card-duration)-var(--pack-card-opacity-delay))] delay-[0ms,0ms,0ms,var(--pack-card-opacity-delay)] ease-linear';
 
-    let { class: classProp, swiped, disabled, onswipe, ...props }: SwipeableCardProps = $props();
+    let { class: classProp, swiped, onswipe, ...props }: SwipeableCardProps = $props();
 
     let offset = $state(0);
     let swipedDirection = $state(0);
@@ -72,7 +71,7 @@
         !!resolvedSwipedDirection && hidden && 'hidden',
     )}
     style="--pack-card-translation: {translation}; --pack-card-rotation: {rotation};"
-    disabled={disabled || !!resolvedSwipedDirection}
+    disabled={props.disabled || !!resolvedSwipedDirection}
     aria-hidden={!!resolvedSwipedDirection}
     touchDeadzone={5}
     touchMinSpeed={{ x: 700, y: Infinity }}
