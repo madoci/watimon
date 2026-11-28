@@ -3,23 +3,24 @@
     import { getRemainingTime } from './database/packs';
     import { getTimeTick } from './time-tick.svelte';
     import { scale } from 'svelte/transition';
+    import classnames from './utils/classnames';
 
     const SHARED_STYLE =
-        'rounded-full border-4 border-white bg-linear-120 from-blue-400 via-cyan-300 to-blue-400 bg-size-[400%_100%] shadow-md';
+        'rounded-full border-white bg-linear-120 from-blue-400 via-cyan-300 to-blue-400 bg-size-[400%_100%] shadow-md';
+    const BUTTON_STYLE =
+        'w-full button-animation cursor-pointer text-white select-none text-shadow-md disabled:cursor-default';
 
     interface OpenPackButtonProps {
-        renderOpenable: () => string;
-        renderReopenable: () => string;
-        renderUnopenable: (formattedDuration: string) => string;
+        small?: boolean;
         onclick?: () => void;
     }
 
     const formatter = new Intl.DurationFormat('fr-FR', { style: 'digital', hours: '2-digit' });
 
-    let { renderOpenable, renderReopenable, renderUnopenable, onclick }: OpenPackButtonProps =
-        $props();
+    let { small, onclick }: OpenPackButtonProps = $props();
 
     let isLoaded = $state(false);
+
     let value = $derived(getRemainingTime(getTimeTick()));
 
     // Svelte build an initial HTML file with some mocked values.
@@ -33,20 +34,31 @@
 {#if !isLoaded}
     <div
         out:scale
-        class="{SHARED_STYLE} loading-animation absolute top-1/2 left-1/2 w-2/3 -translate-1/2 p-1"
+        class={classnames(
+            SHARED_STYLE,
+            'loading-animation absolute top-1/2 left-1/2 w-2/3 -translate-1/2 p-1',
+            small && 'hidden',
+        )}
     ></div>
+{:else if small}
+    <a
+        href="/"
+        class="{SHARED_STYLE} {BUTTON_STYLE} flex items-center justify-center border-2 text-base font-semibold"
+    >
+        {value >= 0 ? formatter.format({ seconds: value }) : 'Ouvrir'}
+    </a>
 {:else}
     <button
         in:scale
-        class="{SHARED_STYLE} button-animation w-full cursor-pointer p-4 text-xl font-bold text-white select-none text-shadow-md disabled:cursor-default"
+        class="{SHARED_STYLE} {BUTTON_STYLE} border-4 p-4 text-xl font-bold"
         disabled={value >= 0}
         {onclick}
     >
         {value >= 0
-            ? renderUnopenable(formatter.format({ seconds: value }))
+            ? `Nouveau booster dans ${formatter.format({ seconds: value })}`
             : value === -1
-              ? renderReopenable()
-              : renderOpenable()}
+              ? "Reprendre l'ouverture"
+              : 'Ouvrir un booster'}
     </button>
 {/if}
 
