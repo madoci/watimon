@@ -5,7 +5,7 @@ import {
     getCollection,
     getLastPack,
     getLastPackTimestamp,
-} from '../storage-data';
+} from './storage-data';
 import { RARITY, type CardInfo, type PackInfo, type PackKey, type Rarity } from './types';
 import { validatePacks } from './validations';
 

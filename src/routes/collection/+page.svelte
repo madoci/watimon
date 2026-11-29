@@ -6,7 +6,7 @@
     import MiniCard from '#lib/MiniCard.svelte';
     import OpenPackButton from '#lib/OpenPackButton.svelte';
     import PageLayout from '#lib/PageLayout.svelte';
-    import { getCollection } from '#lib/storage-data.ts';
+    import { getCollection } from '#lib/database/storage-data.ts';
     import SwipeableCard from '#lib/SwipeableCard.svelte';
 
     const MINI_CARD_STYLE =

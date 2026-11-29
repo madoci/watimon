@@ -3,7 +3,7 @@
     import favicon from '#lib/assets/local/favicon.svg';
     import type { LayoutProps } from './$types';
     import { onMount } from 'svelte';
-    import { readDataFromStorage } from '#lib/storage-data.ts';
+    import { readDataFromStorage } from '#lib/database/storage-data.ts';
     import { initializeTimeTick } from '#lib/time-tick.svelte.ts';
 
     let { children }: LayoutProps = $props();

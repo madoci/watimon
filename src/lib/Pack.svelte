@@ -3,7 +3,7 @@
     import { PACK, type CardInfo } from './database/types';
     import PackCardPile from './PackCardPile.svelte';
     import PackSelector from './PackSelector.svelte';
-    import { finishPack } from './storage-data';
+    import { finishPack } from './database/storage-data';
 
     interface PackProps {
         onemptied?: () => void;

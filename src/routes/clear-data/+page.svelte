@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { clearStorageData } from '#lib/storage-data.ts';
+    import { clearStorageData } from '#lib/database/storage-data.ts';
     import { resolve } from '$app/paths';
     import { onMount } from 'svelte';
 
