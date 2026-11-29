@@ -1,3 +1,4 @@
+import { decode, encode } from 'js-base64';
 import { toast } from 'svelte-sonner';
 
 // All stored data versions are kept for migration purposes
@@ -87,7 +88,7 @@ function readData(): StorageData | undefined {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
-            const decoded = atob(stored);
+            const decoded = decode(stored);
             const parsed = JSON.parse(decoded);
             data = createData({
                 collection: decodeCollection(`${parsed?.collection}`),
@@ -111,7 +112,7 @@ function writeData(data: StorageData) {
             ...data,
             collection: encodeCollection(data.collection),
         });
-        const encoded = btoa(stringified);
+        const encoded = encode(stringified);
         localStorage.setItem(STORAGE_KEY, encoded);
         logInfo('Successfully stored data', { encoded, data });
     } catch (e) {
