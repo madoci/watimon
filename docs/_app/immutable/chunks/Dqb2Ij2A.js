@@ -1,1 +1,0 @@
-import{U as e,W as t,X as n,Z as r}from"./CsZyQIVP.js";var i=r(e(Date.now())),a;function o(){return t(i)}function s(){return a===void 0&&(a=setInterval(()=>{n(i,Date.now(),!0)},1e3)),()=>{a!==void 0&&clearInterval(a),a=void 0}}export{s as n,o as t};

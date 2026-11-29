@@ -1,0 +1,1 @@
+import{K as e,nt as t,q as n,tt as r}from"./D9m-Lwlm.js";var i=t(e(Date.now())),a;function o(){return n(i)}function s(){return a===void 0&&(a=setInterval(()=>{r(i,Date.now(),!0)},1e3)),()=>{a!==void 0&&clearInterval(a),a=void 0}}export{s as n,o as t};

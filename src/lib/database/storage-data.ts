@@ -15,7 +15,7 @@ interface StorageDataV1 {
 // Keep track of current data version
 type StorageData = StorageDataV1;
 
-const DEBUG = true;
+const DEBUG = false;
 
 const STORAGE_KEY = 'data';
 const SAVED_DATA_STALE_DELAY = 60 * 60 * 1000; // 1 hour
