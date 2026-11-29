@@ -15,7 +15,7 @@
     }
 
     const SWIPE_MOUSE_THRESHOLD = 100;
-    const SWIPE_TOUCH_THRESHOLD = 80;
+    const SWIPE_TOUCH_THRESHOLD = 70;
     const COMMON_STYLE = 'translate-x-(--pack-card-translation) rotate-(--pack-card-rotation)';
     const BASE_STYLE = 'transition-transform';
     const HIDDEN_STYLE =
@@ -89,8 +89,8 @@
     style="--pack-card-translation: {translation}; --pack-card-rotation: {rotation};"
     disabled={props.disabled || !!resolvedSwipedDirection}
     aria-hidden={!!resolvedSwipedDirection}
-    touchDeadzone={5}
-    touchMinSpeed={{ x: 700, y: Infinity }}
+    touchDeadzone={2}
+    touchMinSpeed={{ x: 650, y: Infinity }}
     onmove={handleMove}
     onmoveend={handleMoveEnd}
     onclick={handleClick}
