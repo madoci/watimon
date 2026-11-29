@@ -5,6 +5,7 @@
     import { onMount } from 'svelte';
     import { readDataFromStorage } from '#lib/database/storage-data.ts';
     import { initializeTimeTick } from '#lib/time-tick.svelte.ts';
+    import { Toaster } from 'svelte-sonner';
 
     let { children }: LayoutProps = $props();
 
@@ -29,3 +30,4 @@
 <div class="relative h-full w-full overflow-y-auto">
     {@render children()}
 </div>
+<Toaster richColors={true} />

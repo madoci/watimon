@@ -1,3 +1,5 @@
+import { toast } from 'svelte-sonner';
+
 // All stored data versions are kept for migration purposes
 interface StorageDataV1 {
     v: 1;
@@ -12,11 +14,35 @@ interface StorageDataV1 {
 // Keep track of current data version
 type StorageData = StorageDataV1;
 
+const DEBUG = true;
+
 const STORAGE_KEY = 'data';
 const SAVED_DATA_STALE_DELAY = 60 * 60 * 1000; // 1 hour
 
 let savedDataTimestamp = Date.now();
 let savedData = readData() ?? createData();
+
+function logError(message: string, error?: unknown) {
+    console.error(message, ...(error !== undefined ? [error] : []));
+    toast.error(`${message}${error ? `: ${error}` : ''}`);
+}
+
+function logInfo(message: string, data?: unknown) {
+    if (DEBUG) {
+        console.log(message, ...(data !== undefined ? [data] : []));
+        toast.info(message, {
+            action:
+                data !== undefined
+                    ? {
+                          label: 'copy',
+                          onClick: () => {
+                              navigator.clipboard.writeText(JSON.stringify(data));
+                          },
+                      }
+                    : undefined,
+        });
+    }
+}
 
 function decodeCollection(str: string) {
     const array = Array.from(Uint8Array.fromBase64(str));
@@ -68,9 +94,12 @@ function readData(): StorageData | undefined {
                 lastPack: parsed?.lastPack,
             });
             savedDataTimestamp = Date.now();
+            logInfo('Successfully stored data', { encoded: stored, data });
+        } else {
+            logInfo(`No stored data`);
         }
     } catch (e) {
-        console.error('Unable to read stored data', e);
+        logError('Unable to read stored data', e);
     }
 
     return data;
@@ -84,8 +113,9 @@ function writeData(data: StorageData) {
         });
         const encoded = btoa(stringified);
         localStorage.setItem(STORAGE_KEY, encoded);
+        logInfo('Successfully stored data', { encoded, data });
     } catch (e) {
-        console.error('Unable to store data', e);
+        logError('Unable to store data', e);
     }
 }
 

@@ -44,6 +44,7 @@
     },
     "dependencies": {
         "hover-tilt": "^1.0.0",
-        "svelte-portal": "^2.2.1"
+        "svelte-portal": "^2.2.1",
+        "svelte-sonner": "^1.2.3"
     }
 }
