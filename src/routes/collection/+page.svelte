@@ -75,9 +75,7 @@
                     {:else}
                         <div
                             class="{MINI_CARD_STYLE} border border-white/30 bg-white/20 text-4xl font-thin text-white/40 shadow-md/5"
-                        >
-                            ?
-                        </div>
+                        ></div>
                     {/if}
                 </div>
             {/if}
