@@ -1,0 +1,1 @@
+import{$ as e,dt as t,et as n,lt as r,tt as i,ut as a}from"./D03mDGBE.js";var o=t(a(n(Date.now())),`timeTick`),s;function c(){return i(o)}function l(){return e(s,void 0)&&(s=setInterval(()=>{r(o,Date.now(),!0)},1e3)),()=>{e(s,void 0,!1)&&clearInterval(s),s=void 0}}export{l as n,c as t};
