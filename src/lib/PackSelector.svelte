@@ -8,7 +8,7 @@
         blockHoverTiltTransform,
         resetHoverTiltTransform,
     } from './animations/hover-tilt-animations';
-    import { getPackImage, getPackMask, PACK_SIZE_RATIO } from './images';
+    import { getPackImage, PACK_SIZE_RATIO } from './images';
     import { PACKS } from './database/packs';
 
     const PACK_OPENER_TRANSITION_DELAY = 300;
@@ -25,7 +25,6 @@
 
     // For now, there is only one pack
     let packImage = $derived(getPackImage(PACKS[0]));
-    let packMask = $derived(getPackMask());
 
     function transitionPackOut(node: HTMLElement) {
         resetHoverTiltTransform(node, { duration: PACK_OPENER_TRANSITION_DELAY });
@@ -73,7 +72,8 @@
                 scaleFactor={1.1}
                 springOptions={{ stiffness: 0.05, damping: 0.2 }}
                 tiltSpringOptions={{ stiffness: 0.05, damping: 0.1 }}
-                glareMask="url({packMask})"
+                glareMask="url({packImage})"
+                blendMode="color-dodge"
                 // Shadow prop uses box-shadow which don't work well with transparent images.
                 // The pack shadow uses drop-shadow by using some of hover-tilt CSS variables.
                 class="hover-tilt-overlayed hover-tilt-luminance-beam hover-tilt-drop-shadow"
@@ -94,7 +94,8 @@
                 springOptions={{ stiffness: 0.05, damping: 0.2 }}
                 tiltSpringOptions={{ stiffness: 0.05, damping: 0.1 }}
                 glareIntensity={0.5}
-                glareMask="url({packMask})"
+                glareMask="url({packImage})"
+                blendMode="color-dodge"
                 class="hover-tilt-overlayed hover-tilt-luminance-beam"
             >
                 <PackOpener imageSrc={packImage} {onopen} />
@@ -133,15 +134,15 @@
             linear-gradient(
                 120deg,
                 transparent calc((var(--gradient-x, 50%) / 2 + var(--gradient-y, 50%) / 2) - 90%),
-                rgb(153 255 250 / calc(var(--hover-tilt-glare-intensity, 1) / 4))
+                rgb(98 224 255 / calc(var(--hover-tilt-glare-intensity, 1) / 4))
                     calc((var(--gradient-x, 50%) / 2 + var(--gradient-y, 50%) / 2) - 80%),
                 transparent calc((var(--gradient-x, 50%) / 2 + var(--gradient-y, 50%) / 2) - 70%),
                 transparent calc((var(--gradient-x, 50%) / 2 + var(--gradient-y, 50%) / 2) - 60%),
-                rgb(173 249 245 / calc(var(--hover-tilt-glare-intensity, 1) * 0.8))
+                rgb(125 128 86 / calc(var(--hover-tilt-glare-intensity, 1) * 0.7))
                     calc((var(--gradient-x, 50%) / 2 + var(--gradient-y, 50%) / 2) + 0%),
                 transparent calc((var(--gradient-x, 50%) / 2 + var(--gradient-y, 50%) / 2) + 60%),
                 transparent calc((var(--gradient-x, 50%) / 2 + var(--gradient-y, 50%) / 2) + 70%),
-                rgb(153 255 250 / calc(var(--hover-tilt-glare-intensity, 1) / 4))
+                rgb(98 224 255 / calc(var(--hover-tilt-glare-intensity, 1) / 4))
                     calc((var(--gradient-x, 50%) / 2 + var(--gradient-y, 50%) / 2) + 80%),
                 transparent calc((var(--gradient-x, 50%) / 2 + var(--gradient-y, 50%) / 2) + 90%)
             ),

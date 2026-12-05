@@ -21,10 +21,6 @@ export function getPackImage(packKey: PackKey) {
     return new URL(`./assets/${ASSET_DIRECTORY}/packs/pack-${packKey}.webp`, import.meta.url).href;
 }
 
-export function getPackMask() {
-    return new URL(`./assets/${ASSET_DIRECTORY}/packs/pack-mask.webp`, import.meta.url).href;
-}
-
 export function getFavicon() {
     return new URL(`./assets/${ASSET_DIRECTORY}/favicon.svg`, import.meta.url).href;
 }
