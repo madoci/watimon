@@ -1,15 +1,18 @@
 <script lang="ts">
-    import packImageTop from './assets/local/pack-top.png';
-    import packImageBottom from './assets/local/pack-bottom.png';
     import { thrown } from './animations/pack-animations';
     import { fade } from 'svelte/transition';
     import PackSlicer from './PackSlicer.svelte';
+    import { PACK_SIZE_RATIO, PACK_TOP_RATIO } from './images';
+
+    const IMAGE_STYLE =
+        'pointer-events-none w-full object-cover drop-shadow-2xl/25 aspect-(--image-ratio)';
 
     interface PackOpenerProps {
+        imageSrc: string;
         onopen?: () => void;
     }
 
-    let { onopen }: PackOpenerProps = $props();
+    let { imageSrc, onopen }: PackOpenerProps = $props();
 
     let openingDirection = $state(1);
 
@@ -23,16 +26,17 @@
     <img
         out:thrown={{ direction: openingDirection < 0 ? 'left' : 'right' }}
         alt="Card pack top"
-        src={packImageTop}
-        class="pointer-events-none w-full drop-shadow-2xl/25 transform-3d"
+        src={imageSrc}
+        class="{IMAGE_STYLE} object-top transform-3d"
+        style:--image-ratio={PACK_SIZE_RATIO / PACK_TOP_RATIO}
         draggable="false"
     />
-
     <div class="relative">
         <img
             alt="Card pack bottom"
-            src={packImageBottom}
-            class="pointer-events-none w-full drop-shadow-2xl/25"
+            src={imageSrc}
+            class="{IMAGE_STYLE} object-bottom"
+            style:--image-ratio={PACK_SIZE_RATIO / (1 - PACK_TOP_RATIO)}
             draggable="false"
         />
         <div out:fade={{ duration: 200 }} class="absolute top-0 left-0 h-0 w-full">

@@ -59,7 +59,7 @@
             ? 'scale-75'
             : 'translate-y-[80%] scale-100 transition-transform duration-1000',
     )}
-    style="--pack-size-ratio: {PACK_SIZE_RATIO};"
+    style:--pack-size-ratio={PACK_SIZE_RATIO}
 >
     {#if !isOpening && !opened}
         <button
@@ -96,7 +96,7 @@
                 glareMask="url({packImage})"
                 class="hover-tilt-overlayed hover-tilt-luminance-beam"
             >
-                <PackOpener {onopen} />
+                <PackOpener imageSrc={packImage} {onopen} />
             </HoverTilt>
         </div>
     {/if}
