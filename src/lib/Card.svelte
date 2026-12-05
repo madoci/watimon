@@ -3,8 +3,10 @@
     import type { CardInfo } from './database/types';
     import { CARD_SIZE_RATIO, getCardBackImage, getCardFrontImage } from './images';
     import classnames from './utils/classnames';
+    import CardEffect from './CardEffect.svelte';
 
-    const CARD_ROUNDED_CLASS = 'rounded-[15px] sm:rounded-[20px]';
+    const CARD_BORDER_RADIUS = '[--card-border-radius:15px] sm:[--card-border-radius:20px]';
+    const CARD_ROUNDED_CLASS = 'rounded-(--card-border-radius)';
 
     interface CardProps {
         card: CardInfo;
@@ -33,6 +35,7 @@
 <div
     class={classnames(
         'aspect-(--card-size-ratio) perspective-distant',
+        CARD_BORDER_RADIUS,
         disabled && 'pointer-events-none',
         classProp,
     )}
@@ -70,6 +73,9 @@
                         : ''}"
                     draggable="false"
                 />
+                {#if !isBack && card.effect}
+                    <CardEffect effect={card.effect} />
+                {/if}
             </HoverTilt>
         {/each}
     </div>

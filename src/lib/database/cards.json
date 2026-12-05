@@ -13,7 +13,8 @@
         {
             "id": 3,
             "name": "",
-            "rarity": "common"
+            "rarity": "common",
+            "effect": "sunshine"
         },
         {
             "id": 4,
@@ -38,7 +39,8 @@
         {
             "id": 8,
             "name": "",
-            "rarity": "common"
+            "rarity": "common",
+            "effect": "sunshine"
         },
         {
             "id": 9,
@@ -53,12 +55,14 @@
         {
             "id": 11,
             "name": "",
-            "rarity": "common"
+            "rarity": "common",
+            "effect": "rainbow"
         },
         {
             "id": 12,
             "name": "",
-            "rarity": "common"
+            "rarity": "common",
+            "effect": "rainbow"
         },
         {
             "id": 13,
@@ -68,7 +72,8 @@
         {
             "id": 14,
             "name": "",
-            "rarity": "rare"
+            "rarity": "rare",
+            "effect": "sunshine"
         },
         {
             "id": 15,
@@ -83,7 +88,8 @@
         {
             "id": 17,
             "name": "",
-            "rarity": "common"
+            "rarity": "common",
+            "effect": "sunshine"
         },
         {
             "id": 18,

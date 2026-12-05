@@ -1,4 +1,4 @@
-import { RARITY, type CardInfo, type PackInfo } from './types';
+import { EFFECT, RARITY, type CardInfo, type PackInfo } from './types';
 
 function logError(msg: string) {
     console.warn(`[CARD LIBRARY] ${msg}`);
@@ -38,6 +38,13 @@ export function validateCardLibrary(library: CardInfo[]) {
         'rarity',
         library.map(({ rarity }) => rarity),
         Object.values(RARITY),
+    );
+
+    // Check effects
+    validateSetValues(
+        'effect',
+        library.map(({ effect }) => effect),
+        [...Object.values(EFFECT), undefined],
     );
 }
 
