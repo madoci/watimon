@@ -1,6 +1,6 @@
 <script lang="ts">
     import Portal from 'svelte-portal';
-    import { CARD_SIZE_RATIO } from '#lib/images.ts';
+    import { CARD_SIZE_CLASS, CARD_SIZE_RATIO } from '#lib/images.ts';
     import { getCards } from '#lib/database/cards.ts';
     import type { CardInfo } from '#lib/database/types.ts';
     import MiniCard from '#lib/MiniCard.svelte';
@@ -104,7 +104,7 @@
                     </svg>
                 </button>
                 <div
-                    class="relative m-auto flex h-full w-[279px] items-center justify-center sm:w-[372px]"
+                    class="relative m-auto flex h-full items-center justify-center {CARD_SIZE_CLASS}"
                     onclick={(e) => e.stopPropagation()}
                 >
                     {#key selectedCard.id}

@@ -4,6 +4,7 @@
     import PackCardPile from './PackCardPile.svelte';
     import PackSelector from './PackSelector.svelte';
     import { finishPack } from './database/storage-data';
+    import { CARD_SIZE_CLASS, PACK_SIZE_CLASS } from './images';
 
     interface PackProps {
         onemptied?: () => void;
@@ -36,9 +37,9 @@
 </script>
 
 <div class="relative flex h-full w-full justify-center perspective-distant">
-    <div class="relative h-full w-[279px] sm:w-[372px]">
+    <div class="relative h-full {CARD_SIZE_CLASS}">
         <div
-            class="absolute left-1/2 z-5 flex h-full w-[110%] -translate-x-1/2 {isPackOpened
+            class="absolute left-1/2 z-5 flex h-full -translate-x-1/2 {PACK_SIZE_CLASS} {isPackOpened
                 ? 'pointer-events-none'
                 : ''}"
         >

@@ -5,6 +5,9 @@ import { ASSET_DIRECTORY } from './utils/environment';
 export const CARD_SIZE_RATIO = 1024 / 1418;
 export const PACK_SIZE_RATIO = 400 / 731;
 
+export const CARD_SIZE_CLASS = 'w-[279px] sm:w-[372px]';
+export const PACK_SIZE_CLASS = 'w-[307px] sm:w-[409px]';
+
 export function getCardFrontImage(card: CardInfo) {
     return new URL(`./assets/${ASSET_DIRECTORY}/cards/card-${card.id}.webp`, import.meta.url).href;
 }
