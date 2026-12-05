@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { getImage } from './card-image';
+    import { getCardFrontImage } from './images';
     import type { CardInfo } from './database/types';
 
     interface MiniCardProps {
@@ -8,7 +8,7 @@
 
     let { card }: MiniCardProps = $props();
 
-    let cardFrontImage = $derived(getImage(card));
+    let cardFrontImage = $derived(getCardFrontImage(card));
 </script>
 
 <img

@@ -1,8 +1,7 @@
 <script lang="ts">
     import { HoverTilt } from 'hover-tilt';
-    import cardBackImage from './assets/local/card-back_scaled.png';
     import type { CardInfo } from './database/types';
-    import { CARD_SIZE_RATIO, getImage } from './card-image';
+    import { CARD_SIZE_RATIO, getCardBackImage, getCardFrontImage } from './images';
     import classnames from './utils/classnames';
 
     const CARD_ROUNDED_CLASS = 'rounded-[15px] sm:rounded-[20px]';
@@ -25,7 +24,8 @@
         lazyLoadCardFront,
     }: CardProps = $props();
 
-    let cardFrontImage = $derived(getImage(card));
+    let cardFrontImage = $derived(getCardFrontImage(card));
+    let cardBackImage = $derived(getCardBackImage());
 
     let resolvedShadowOpacity = $derived(Math.max(Math.min(shadowOpacity ?? 1, 1), 0) * 25);
 </script>

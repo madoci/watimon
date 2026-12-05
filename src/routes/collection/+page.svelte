@@ -1,6 +1,6 @@
 <script lang="ts">
     import Portal from 'svelte-portal';
-    import { CARD_SIZE_RATIO } from '#lib/card-image.ts';
+    import { CARD_SIZE_RATIO } from '#lib/images.ts';
     import { getCards } from '#lib/database/cards.ts';
     import type { CardInfo } from '#lib/database/types.ts';
     import MiniCard from '#lib/MiniCard.svelte';

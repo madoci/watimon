@@ -1,11 +1,11 @@
 <script lang="ts">
-    import './layout.css';
-    import favicon from '#lib/assets/local/favicon.svg';
-    import type { LayoutProps } from './$types';
     import { onMount } from 'svelte';
+    import { Toaster } from 'svelte-sonner';
+    import './layout.css';
+    import type { LayoutProps } from './$types';
+    import favicon from '#lib/assets/favicon.svg';
     import { readDataFromStorage } from '#lib/database/storage-data.ts';
     import { initializeTimeTick } from '#lib/time-tick.svelte.ts';
-    import { Toaster } from 'svelte-sonner';
 
     let { children }: LayoutProps = $props();
 

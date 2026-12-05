@@ -1,4 +1,4 @@
-import { PACK, RARITY, type CardInfo, type PackInfo, type PackKey } from './types';
+import { RARITY, type CardInfo, type PackInfo } from './types';
 
 function logError(msg: string) {
     console.warn(`[CARD LIBRARY] ${msg}`);
@@ -41,7 +41,7 @@ export function validateCardLibrary(library: CardInfo[]) {
     );
 }
 
-export function validatePacks(packs: Record<PackKey, PackInfo>) {
+export function validatePacks(packs: Record<string, PackInfo>) {
     // Check pack keys
-    validateSetValues('pack key', Object.keys(packs), Object.values(PACK));
+    //validateSetValues('pack key', Object.keys(packs), Object.values(PACK));
 }

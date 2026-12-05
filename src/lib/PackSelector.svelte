@@ -1,5 +1,4 @@
 <script lang="ts">
-    import packImage from './assets/local/pack.png';
     import classnames from './utils/classnames';
     import { fadeOverlap, slideDown, whirl } from './animations/pack-animations';
     import PackOpener from './PackOpener.svelte';
@@ -9,8 +8,8 @@
         blockHoverTiltTransform,
         resetHoverTiltTransform,
     } from './animations/hover-tilt-animations';
-
-    const PACK_SIZE_RATIO = 400 / 731;
+    import { getPackImage, PACK_SIZE_RATIO } from './images';
+    import { PACKS } from './database/packs';
 
     const PACK_OPENER_TRANSITION_DELAY = 300;
     const PACK_OPENER_TRANSITION_DURATION = 500;
@@ -23,6 +22,9 @@
     let { opened, onopen }: PackSelectorProps = $props();
 
     let isOpening = $state(false);
+
+    // For now, there is only one pack
+    let packImage = $derived(getPackImage(PACKS[0]));
 
     function transitionPackOut(node: HTMLElement) {
         resetHoverTiltTransform(node, { duration: PACK_OPENER_TRANSITION_DELAY });

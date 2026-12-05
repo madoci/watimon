@@ -6,16 +6,20 @@ import {
     getLastPack,
     getLastPackTimestamp,
 } from './storage-data';
-import { RARITY, type CardInfo, type PackInfo, type PackKey, type Rarity } from './types';
+import { RARITY, type CardInfo, type PackInfo, type Rarity } from './types';
 import { validatePacks } from './validations';
 
 //const PACK_OPENING_DELAY = 24 * 60 * 60;
 const PACK_OPENING_DELAY = 60;
 
-const PACKS = packs as Record<PackKey, PackInfo>;
+export type PackKey = typeof packs extends { [K in infer U]: object } ? U : never;
+
+const PACKS_INFO = packs as Record<PackKey, PackInfo>;
 
 // Validate types of the pack database
-validatePacks(PACKS);
+validatePacks(PACKS_INFO);
+
+export const PACKS = Object.keys(PACKS_INFO) as PackKey[];
 
 export function getRemainingTime(timestamp: number) {
     const isUnopened = isLastPackUnopened();
@@ -76,7 +80,7 @@ export function openPack(packKey: PackKey): CardInfo[] {
     }, {});
 
     const packCards: CardInfo[] = [];
-    for (const cardDistribution of PACKS[packKey].distribution) {
+    for (const cardDistribution of PACKS_INFO[packKey].distribution) {
         // Calculate cumulative distribution
         const cumulativeDistribution: [Rarity, number][] = [];
         let sum = 0;

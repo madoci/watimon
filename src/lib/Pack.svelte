@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { getLastPackCards, isLastPackUnopened, openPack } from './database/packs';
-    import { PACK, type CardInfo } from './database/types';
+    import { getLastPackCards, isLastPackUnopened, openPack, PACKS } from './database/packs';
+    import { type CardInfo } from './database/types';
     import PackCardPile from './PackCardPile.svelte';
     import PackSelector from './PackSelector.svelte';
     import { finishPack } from './database/storage-data';
@@ -21,7 +21,7 @@
             isPackOpened = true;
             try {
                 // For now, there is only one pack
-                cards = openPack(PACK.forgottenCurse);
+                cards = openPack(PACKS[0]);
             } catch {
                 // If an error occurs while attempting to open a pack, end opening
                 onemptied?.();
